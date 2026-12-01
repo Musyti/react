@@ -1,0 +1,534 @@
+/* =========================================
+   ПЕРЕМЕННЫЕ И ТЁМНЫЙ ФОН СТРАНИЦЫ
+   ========================================= */
+
+:root {
+  --ink: #e4f1f8;
+  --ink-soft: #93b5c6;
+  --sky: #0b161d;
+  --paper: #14232e;
+  --card-deep: #0e1a22;
+  --border-card: #325063;
+  --shadow-deep: #060c10;
+  --grass: #234931;
+  --grass-btn: #3d8242;
+  --grass-dark: #6bc46d;
+  --sun: #d4a135;
+  --coral: #c95249;
+}
+
+body {
+  background-color: #081016;
+  background-image:
+    radial-gradient(rgba(255, 255, 255, 0.12) 1px, transparent 1px),
+    linear-gradient(180deg, #060d12 0%, #0d1b24 58%, #0f2019 100%);
+  background-size: 28px 28px, 100% 100%;
+  background-attachment: fixed;
+  color: var(--ink);
+}
+
+/* =========================================
+   НАВИГАЦИЯ (Navbar.jsx)
+   ========================================= */
+
+nav {
+  width: 100%;
+  padding: 25px 30px;
+  text-align: center;
+  background: var(--grass);
+  color: var(--ink);
+  border-bottom: 4px solid var(--shadow-deep);
+  box-shadow: 0 4px 0 rgba(0, 0, 0, 0.45);
+}
+
+nav h1 {
+  margin: 0;
+  font-size: 28px;
+  font-family: "Comic Sans MS", "Trebuchet MS", cursive;
+  color: #f4fbf7;
+  text-shadow: 2px 2px 0 var(--shadow-deep);
+}
+
+nav .links {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 12px;
+  margin-top: 18px;
+  flex-wrap: wrap;
+}
+
+nav .links a {
+  text-decoration: none;
+  color: var(--ink);
+  font-weight: bold;
+  font-size: 15px;
+  padding: 8px 18px;
+  border: 2px solid var(--border-card);
+  border-radius: 8px;
+  background: var(--paper);
+  box-shadow: 0 3px 0 var(--shadow-deep);
+  transition: all 0.2s ease;
+}
+
+nav .links a:hover {
+  background: var(--sun);
+  border-color: var(--shadow-deep);
+  color: #101b22;
+  transform: translateY(-2px);
+  box-shadow: 0 5px 0 var(--shadow-deep);
+}
+
+nav .links a:active {
+  transform: translateY(1px);
+  box-shadow: 0 2px 0 var(--shadow-deep);
+}
+
+/* =========================================
+   ОСНОВНОЙ КОНТЕЙНЕР СТРАНИЦ (Home.jsx, Stats.jsx)
+   ========================================= */
+
+main.container {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  width: calc(100% - 40px);
+  max-width: 600px;
+  margin: 40px auto;
+  background: var(--paper);
+  border: 3px solid var(--border-card);
+  border-radius: 16px;
+  padding: 25px;
+  box-shadow: 5px 5px 0 rgba(0, 0, 0, 0.55);
+}
+
+main.container h1 {
+  margin: 0 0 20px;
+  color: var(--ink);
+  font-size: 24px;
+  font-family: "Comic Sans MS", "Trebuchet MS", cursive;
+  padding-bottom: 10px;
+  border-bottom: 2px dashed #3b6349;
+}
+
+/* =========================================
+   ФОРМА ДОБАВЛЕНИЯ ЗАДАЧИ (TaskForm.jsx)
+   ========================================= */
+
+.task-form {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 18px;
+}
+
+.task-form input[type="text"] {
+  flex: 1;
+  border: 2px solid #2c4759;
+  border-radius: 8px;
+  padding: 10px 14px;
+  font-family: inherit;
+  font-size: 15px;
+  background: var(--card-deep);
+  color: var(--ink);
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.task-form input[type="text"]::placeholder {
+  color: #638596;
+}
+
+.task-form input[type="text"]:focus {
+  outline: none;
+  border-color: var(--grass-dark);
+  box-shadow: 0 0 0 3px rgba(107, 196, 109, 0.22);
+}
+
+.task-form button[type="submit"] {
+  border: none;
+  background: var(--grass-btn);
+  color: #f6fff8;
+  padding: 10px 20px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 16px;
+  font-weight: bold;
+  box-shadow: 0 3px 0 #1c4220;
+  transition: transform 0.2s, box-shadow 0.2s, background 0.2s;
+}
+
+.task-form button[type="submit"]:hover {
+  background: #49964e;
+  transform: translateY(-2px);
+  box-shadow: 0 5px 0 #1c4220;
+}
+
+.task-form button[type="submit"]:active {
+  transform: translateY(1px);
+  box-shadow: 0 2px 0 #1c4220;
+}
+
+/* =========================================
+   ФИЛЬТРЫ ЗАДАЧ (Home.jsx)
+   ========================================= */
+
+.filters {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 20px;
+  flex-wrap: wrap;
+}
+
+.filters button {
+  flex: 1;
+  border: none;
+  background: var(--sun);
+  color: #101b22;
+  padding: 10px 16px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 15px;
+  font-weight: bold;
+  box-shadow: 0 3px 0 #7a5812;
+  transition: 0.2s;
+}
+
+.filters button:hover {
+  background: #eab849;
+  transform: translateY(-2px);
+  box-shadow: 0 5px 0 #7a5812;
+}
+
+.filters button:active {
+  transform: translateY(1px);
+  box-shadow: 0 2px 0 #7a5812;
+}
+
+/* =========================================
+   СПИСОК И КАРТОЧКИ ЗАДАЧ (TaskList.jsx, TaskItem.jsx)
+   ========================================= */
+
+.no-tasks {
+  margin: 0;
+  padding: 20px;
+  text-align: center;
+  color: var(--ink-soft);
+  background: var(--card-deep);
+  border: 2px dashed #3b6349;
+  border-radius: 12px;
+  font-weight: bold;
+}
+
+.task-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.task-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: var(--card-deep);
+  border: 2px solid var(--border-card);
+  border-left: 7px solid var(--grass-dark);
+  border-radius: 12px;
+  padding: 14px 16px;
+  box-shadow: 3px 3px 0 rgba(0, 0, 0, 0.45);
+  transition: 0.2s;
+}
+
+.task-item:hover {
+  background: #11202a;
+  box-shadow: 4px 5px 0 rgba(0, 0, 0, 0.6);
+}
+
+.task-item input[type="checkbox"] {
+  width: 20px;
+  height: 20px;
+  accent-color: var(--grass-dark);
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.task-item span {
+  flex: 1;
+  color: var(--ink);
+  font-size: 16px;
+  line-height: 1.4;
+  word-break: break-word;
+  transition: color 0.2s;
+}
+
+.task-item.completed {
+  opacity: 0.65;
+  border-left-color: #3a5b6e;
+}
+
+.task-item.completed span {
+  text-decoration: line-through;
+  color: var(--ink-soft);
+}
+
+.task-item button {
+  border: none;
+  background: var(--coral);
+  color: #fff5f4;
+  padding: 8px 14px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: bold;
+  box-shadow: 0 3px 0 #752721;
+  transition: 0.2s;
+  flex-shrink: 0;
+}
+
+.task-item button:hover {
+  background: #de665d;
+  transform: translateY(-2px);
+  box-shadow: 0 5px 0 #752721;
+}
+
+.task-item button:active {
+  transform: translateY(1px);
+  box-shadow: 0 2px 0 #752721;
+}
+
+/* =========================================
+   СТРАНИЦА СТАТИСТИКИ (Stats.jsx)
+   ========================================= */
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 15px;
+}
+
+.stats h1 {
+  grid-column: 1 / -1;
+  margin-bottom: 5px;
+}
+
+.stats > div {
+  background: var(--card-deep);
+  border: 2px solid var(--border-card);
+  border-left: 7px solid var(--grass-dark);
+  border-radius: 12px;
+  padding: 18px 16px;
+  box-shadow: 3px 3px 0 rgba(0, 0, 0, 0.45);
+  transition: 0.2s;
+}
+
+.stats > div:hover {
+  background: #11202a;
+  transform: translateY(-2px);
+  box-shadow: 4px 5px 0 rgba(0, 0, 0, 0.6);
+}
+
+.stats h2 {
+  margin: 0 0 6px;
+  color: var(--grass-dark);
+  font-size: 28px;
+  font-family: "Comic Sans MS", "Trebuchet MS", cursive;
+}
+
+.stats p {
+  margin: 0;
+  color: var(--ink-soft);
+  font-size: 14px;
+  font-weight: bold;
+}
+
+/* =========================================
+   АДАПТИВНОСТЬ ДЛЯ МОБИЛЬНЫХ ЭКРАНОВ
+   ========================================= */
+
+@media (max-width: 480px) {
+  .task-form {
+    flex-direction: column;
+  }
+
+  .stats {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* =========================================
+   ДОПОЛНЕНИЕ ДЛЯ ФОРМЫ (TaskForm.jsx — select)
+   ========================================= */
+
+.task-form select {
+  border: 2px solid #2c4759;
+  border-radius: 8px;
+  padding: 10px 14px;
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: bold;
+  background: var(--card-deep);
+  color: var(--ink);
+  cursor: pointer;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.task-form select:focus {
+  outline: none;
+  border-color: var(--grass-dark);
+  box-shadow: 0 0 0 3px rgba(107, 196, 109, 0.22);
+}
+
+.task-form select option {
+  background: var(--paper);
+  color: var(--ink);
+}
+
+/* =========================================
+   ДОПОЛНЕНИЕ ДЛЯ КАРТОЧКИ ЗАДАЧИ (TaskItem.jsx)
+   ========================================= */
+
+/* Контейнер заголовка (заменяет логику для span) */
+.task-item .task-title {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  color: var(--ink);
+  font-size: 16px;
+  line-height: 1.4;
+  word-break: break-word;
+  transition: color 0.2s, opacity 0.2s;
+}
+
+/* Состояние выполненной задачи (класс вешается на .task-title) */
+.task-item .task-title.completed {
+  text-decoration: line-through;
+  color: var(--ink-soft);
+  opacity: 0.65;
+}
+
+/* Бейдж приоритета */
+.task-item .task-priority {
+  display: inline-block;
+  font-size: 12px;
+  font-weight: bold;
+  padding: 3px 9px;
+  border-radius: 6px;
+  background: var(--paper);
+  border: 1.5px solid var(--border-card);
+  color: var(--sun);
+  text-decoration: none;
+  box-shadow: 0 2px 0 var(--shadow-deep);
+}
+
+/* Поле ввода в режиме редактирования */
+.task-item input[type="text"] {
+  flex: 1;
+  min-width: 140px;
+  border: 2px solid #2c4759;
+  border-radius: 8px;
+  padding: 8px 12px;
+  font-family: inherit;
+  font-size: 15px;
+  background: var(--paper);
+  color: var(--ink);
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.task-item input[type="text"]:focus {
+  outline: none;
+  border-color: var(--grass-dark);
+  box-shadow: 0 0 0 3px rgba(107, 196, 109, 0.22);
+}
+
+/* Разделение цветов кнопок внутри .task-item без изменения JSX:
+   1-я кнопка в группе ("Сохранить" или "Редактировать") */
+.task-item button:first-of-type {
+  background: var(--sun);
+  color: #101b22;
+  box-shadow: 0 3px 0 #7a5812;
+}
+
+.task-item button:first-of-type:hover {
+  background: #eab849;
+  box-shadow: 0 5px 0 #7a5812;
+}
+
+.task-item button:first-of-type:active {
+  box-shadow: 0 2px 0 #7a5812;
+}
+
+/* 2-я кнопка ("Удалить" или "Отмена") наследует красный стиль --coral из .task-item button */
+
+/* =========================================
+   ДОПОЛНЕНИЕ В @media (max-width: 480px)
+   ========================================= */
+
+@media (max-width: 480px) {
+  .task-item {
+    flex-wrap: wrap;
+  }
+
+  .task-item .task-title,
+  .task-item input[type="text"] {
+    flex-basis: calc(100% - 36px);
+  }
+
+  .task-item button {
+    flex: 1;
+  }
+}
+
+/* =========================================
+   БАЗОВЫЙ СБРОС И ШРИФТ (main.jsx, App.jsx)
+   ========================================= */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: "Trebuchet MS", "Segoe UI", sans-serif;
+  min-height: 100vh;
+}
+
+/* =========================================
+   ПОИСК ЗАДАЧ (Home.jsx — .search-input)
+   ========================================= */
+
+.search-input {
+  width: 100%;
+  margin-bottom: 14px;
+  border: 2px solid #2c4759;
+  border-radius: 8px;
+  padding: 10px 14px;
+  font-family: inherit;
+  font-size: 15px;
+  background: var(--card-deep);
+  color: var(--ink);
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.search-input::placeholder {
+  color: #638596;
+}
+
+.search-input:focus {
+  outline: none;
+  border-color: var(--grass-dark);
+  box-shadow: 0 0 0 3px rgba(107, 196, 109, 0.22);
+}
+
+/* =========================================
+   ЗАТЕМНЕНИЕ КАРТОЧКИ ПРИ ВЫПОЛНЕНИИ (TaskItem.jsx)
+   ========================================= */
+
+.task-item:has(.task-title.completed) {
+  opacity: 0.65;
+  border-left-color: #3a5b6e;
+}
